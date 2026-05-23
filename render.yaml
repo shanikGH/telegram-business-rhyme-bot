@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: telegram-business-rhyme-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: HOST
+        value: 0.0.0.0
+      - key: WEBHOOK_PATH
+        value: /webhook
+      - key: LOG_LEVEL
+        value: INFO
